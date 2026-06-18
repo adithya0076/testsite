@@ -1,0 +1,778 @@
+/* ============================================
+   DATE PROPOSAL — Premium Romantic Design
+   ============================================ */
+
+/* --- CSS Variables & Design Tokens --- */
+:root {
+  --color-bg-start: #0f0c29;
+  --color-bg-mid: #302b63;
+  --color-bg-end: #24243e;
+  --color-pink-soft: #ff6b9d;
+  --color-pink-hot: #ff2d75;
+  --color-pink-glow: #ff6b9d66;
+  --color-purple-soft: #c084fc;
+  --color-purple-deep: #7c3aed;
+  --color-gold: #fbbf24;
+  --color-rose: #fb7185;
+  --color-white: #ffffff;
+  --color-white-muted: #ffffffcc;
+  --color-text-subtle: #ffffff88;
+  --color-card-bg: rgba(255, 255, 255, 0.06);
+  --color-card-border: rgba(255, 255, 255, 0.12);
+  --color-yes-bg: linear-gradient(135deg, #ff6b9d 0%, #ff2d75 50%, #c084fc 100%);
+  --color-yes-hover: linear-gradient(135deg, #ff2d75 0%, #ff6b9d 50%, #c084fc 100%);
+  --color-no-bg: rgba(255, 255, 255, 0.08);
+  --color-no-border: rgba(255, 255, 255, 0.2);
+
+  --font-display: 'Dancing Script', cursive;
+  --font-body: 'Outfit', sans-serif;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 80px rgba(255, 107, 157, 0.1);
+  --shadow-btn: 0 4px 20px rgba(255, 45, 117, 0.4);
+  --shadow-btn-hover: 0 6px 30px rgba(255, 45, 117, 0.6);
+
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-mid), var(--color-bg-end));
+  color: var(--color-white);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Floating Hearts Background --- */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(0deg) scale(0.5);
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10vh) rotate(360deg) scale(1.2);
+  }
+}
+
+/* --- Proposal Container --- */
+.proposal-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 520px;
+  padding: 1.5rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Card --- */
+.proposal-card {
+  background: var(--color-card-bg);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: visible;
+}
+
+.proposal-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.3), transparent 40%, rgba(192, 132, 252, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* --- Emoji --- */
+.emoji-bounce {
+  font-size: 4.5rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: bounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.4));
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* --- Typography --- */
+.proposal-title {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, var(--color-pink-soft), var(--color-purple-soft));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+.proposal-subtitle {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--color-white-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.proposal-subtitle em {
+  color: var(--color-pink-soft);
+  font-style: italic;
+}
+
+/* --- Fun Facts --- */
+.fun-facts {
+  min-height: 60px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fun-fact {
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+  font-weight: 300;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.fun-fact.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Buttons --- */
+.buttons-area {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  min-height: 60px;
+  position: relative;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  position: relative;
+  letter-spacing: 0.02em;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Yes Button */
+.btn-yes {
+  background: var(--color-yes-bg);
+  color: var(--color-white);
+  box-shadow: var(--shadow-btn);
+  min-width: 140px;
+}
+
+.btn-yes:hover {
+  background: var(--color-yes-hover);
+  box-shadow: var(--shadow-btn-hover);
+  transform: scale(1.08);
+}
+
+.btn-yes:active {
+  transform: scale(1.03);
+}
+
+.btn-yes.grow {
+  animation: pulseGrow 0.4s ease forwards;
+}
+
+@keyframes pulseGrow {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1.1); }
+}
+
+/* No Button */
+.btn-no {
+  background: var(--color-no-bg);
+  color: var(--color-white-muted);
+  border: 1px solid var(--color-no-border);
+  transition: all 0.15s ease;
+  min-width: 120px;
+}
+
+.btn-no:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-no.escaping {
+  position: absolute;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 100;
+}
+
+.btn-no.shrinking {
+  animation: shrinkAway 0.5s ease forwards;
+}
+
+@keyframes shrinkAway {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.3); opacity: 0; font-size: 0.5rem; padding: 0.3rem 0.8rem; }
+}
+
+/* --- Hint Text --- */
+.hint-text {
+  font-size: 0.8rem;
+  color: var(--color-text-subtle);
+  min-height: 1.4rem;
+  transition: opacity 0.3s ease;
+  font-weight: 300;
+  font-style: italic;
+}
+
+/* --- Attempt Counter --- */
+.attempt-counter {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: rgba(255, 107, 157, 0.5);
+  font-weight: 400;
+  min-height: 1rem;
+}
+
+/* ============================================
+   CELEBRATION OVERLAY
+   ============================================ */
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-mid), var(--color-bg-end));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.celebration-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.celebration-content {
+  text-align: center;
+  animation: celebrationPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  z-index: 10;
+  padding: 2rem;
+}
+
+@keyframes celebrationPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-5deg);
+  }
+  60% {
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.celebration-emoji {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  animation: celebrationBounce 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes celebrationBounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-20px) scale(1.1); }
+}
+
+.celebration-title {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-pink-soft), var(--color-gold), var(--color-purple-soft));
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 2s ease-in-out infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.celebration-subtitle {
+  font-size: 1.5rem;
+  color: var(--color-white-muted);
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.celebration-message {
+  background: var(--color-card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.celebration-message p {
+  font-size: 1.1rem;
+  color: var(--color-white-muted);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.celebration-message .small-text {
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+  margin-bottom: 0;
+}
+
+/* --- Confetti --- */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -20px;
+  opacity: 0;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg) scale(0.5);
+  }
+}
+
+/* ============================================
+   DATE & TIME PICKER
+   ============================================ */
+.date-picker-section {
+  margin-top: 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.date-picker-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.picker-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 0.4rem;
+}
+
+.picker-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.picker-form {
+  background: var(--color-card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  position: relative;
+}
+
+.picker-form::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.25), transparent 50%, rgba(192, 132, 252, 0.25));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.picker-fields {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.picker-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.picker-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-white-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.label-icon {
+  font-size: 1rem;
+}
+
+.picker-input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-white);
+  outline: none;
+  transition: all var(--transition-smooth);
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.picker-input:focus {
+  border-color: var(--color-pink-soft);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.15), 0 0 20px rgba(255, 107, 157, 0.1);
+}
+
+.picker-input::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(0.8);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.picker-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Confirm Button */
+.btn-confirm {
+  width: 100%;
+  background: var(--color-yes-bg);
+  color: var(--color-white);
+  box-shadow: var(--shadow-btn);
+  font-size: 1.15rem;
+  padding: 1rem;
+  border-radius: var(--radius-full);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-confirm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: translateX(-100%);
+  animation: btnShine 3s ease-in-out infinite;
+}
+
+@keyframes btnShine {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+.btn-confirm:hover {
+  box-shadow: var(--shadow-btn-hover);
+  transform: scale(1.03);
+}
+
+.btn-confirm:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   DATE CONFIRMED CARD
+   ============================================ */
+.date-confirmed {
+  margin-top: 2rem;
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  display: none;
+}
+
+.date-confirmed.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+  display: block;
+}
+
+.confirmed-emoji {
+  font-size: 4rem;
+  margin-bottom: 0.75rem;
+  animation: heartPulse 1s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.confirmed-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-pink-soft), var(--color-gold));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.confirmed-details {
+  background: var(--color-card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 2rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.confirmed-details::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), transparent 50%, rgba(255, 107, 157, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.confirmed-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+}
+
+.confirmed-detail-row + .confirmed-detail-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.detail-icon {
+  font-size: 1.5rem;
+  width: 2.2rem;
+  text-align: center;
+}
+
+.detail-info {
+  text-align: left;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+}
+
+.detail-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.confirmed-footer {
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+  font-weight: 300;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .proposal-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .proposal-title {
+    font-size: 1.9rem;
+  }
+
+  .emoji-bounce {
+    font-size: 3.5rem;
+  }
+
+  .celebration-title {
+    font-size: 3rem;
+  }
+
+  .celebration-emoji {
+    font-size: 3.5rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.6rem;
+    font-size: 1rem;
+  }
+
+  .buttons-area {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .picker-fields {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .picker-title {
+    font-size: 1.4rem;
+  }
+
+  .celebration-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .confirmed-title {
+    font-size: 1.8rem;
+  }
+}
+

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Have a Very Important Question... 💕</title>
+  <meta name="description" content="A very important question that requires your answer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Main proposal card -->
+  <main class="proposal-container" id="proposalContainer">
+    <div class="proposal-card" id="proposalCard">
+      <div class="emoji-bounce" id="mainEmoji">🥺</div>
+      <h1 class="proposal-title">Will You Go On A Date With Me?</h1>
+      <p class="proposal-subtitle" id="subtitle">
+        I promise I won't talk about my ex... <em>that much</em> 😬
+      </p>
+
+      <div class="fun-facts" id="funFacts">
+        <p class="fun-fact visible" data-index="0">📍 I'll let you pick the restaurant (as long as it's not too expensive... jk... unless?)</p>
+      </div>
+
+      <div class="buttons-area" id="buttonsArea">
+        <button class="btn btn-yes" id="btnYes" aria-label="Yes, I'd love to!">
+          Yes! 💖
+        </button>
+        <button class="btn btn-no" id="btnNo" aria-label="No thanks">
+          No 😢
+        </button>
+      </div>
+
+      <p class="hint-text" id="hintText"></p>
+      <div class="attempt-counter" id="attemptCounter"></div>
+    </div>
+  </main>
+
+  <!-- Celebration overlay -->
+  <div class="celebration-overlay" id="celebrationOverlay">
+    <div class="celebration-content">
+      <div class="celebration-emoji">🎉🥳💕</div>
+      <h1 class="celebration-title">YESSSS!</h1>
+      <p class="celebration-subtitle">I knew you'd say yes! 🥹</p>
+      <div class="celebration-message" id="celebrationMessage">
+        <p>Okay but seriously... I'm already planning the outfit. 👔✨</p>
+        <p class="small-text">P.S. You won't regret this. Probably. 😏</p>
+      </div>
+
+      <!-- Date & Time Picker -->
+      <div class="date-picker-section" id="datePickerSection">
+        <h2 class="picker-title">So... when are we doing this? 📅</h2>
+        <p class="picker-subtitle">Pick a date & time and I'll be there 5 minutes early (a first for me) ⏰</p>
+
+        <form class="picker-form" id="dateForm">
+          <div class="picker-fields">
+            <div class="picker-field">
+              <label for="dateInput" class="picker-label">
+                <span class="label-icon">📅</span> Date
+              </label>
+              <input type="date" id="dateInput" class="picker-input" required>
+            </div>
+            <div class="picker-field">
+              <label for="timeInput" class="picker-label">
+                <span class="label-icon">🕐</span> Time
+              </label>
+              <input type="time" id="timeInput" class="picker-input" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-confirm" id="btnConfirm">
+            It's a Date! 💘
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmed overlay -->
+      <div class="date-confirmed" id="dateConfirmed">
+        <div class="confirmed-emoji">💘</div>
+        <h2 class="confirmed-title">It's Official!</h2>
+        <div class="confirmed-details" id="confirmedDetails"></div>
+        <p class="confirmed-footer">See you there! Don't be late... that's MY job 😏</p>
+      </div>
+      <div class="confetti-container" id="confettiContainer"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
