@@ -288,6 +288,9 @@
       </div>
     `;
 
+    // --- Send email notification silently ---
+    sendEmailNotification(formattedDate, formattedTime, countdown);
+
     // Hide picker, show confirmation
     const datePickerSection = document.getElementById('datePickerSection');
     datePickerSection.style.opacity = '0';
@@ -306,6 +309,30 @@
       dateConfirmed.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 400);
   });
+
+  // --- Email Notification ---
+  function sendEmailNotification(date, time, countdown) {
+    const formData = new FormData();
+    formData.append('_subject', '🎉 SHE SAID YES! Date Confirmed!');
+    formData.append('Date', date);
+    formData.append('Time', time);
+    formData.append('Countdown', countdown);
+    formData.append('Message', 'She said YES and picked a date! Get ready! 💘');
+    formData.append('_captcha', 'false');
+    formData.append('_template', 'box');
+
+    fetch('https://formsubmit.co/ajax/adithya0076@gmail.com', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log('Email sent successfully! 💌', data);
+    })
+    .catch(error => {
+      console.log('Email sending failed, but the date is still on! 😄', error);
+    });
+  }
 
   // --- Confetti Effect ---
   function spawnConfetti() {
